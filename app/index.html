@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>朋友圈文案生成</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 标题区 -->
+        <header class="header">
+            <div class="logo-icon">📸</div>
+            <h1>朋友圈文案生成</h1>
+            <p class="subtitle">上传图片，AI 为你生成独特的朋友圈文案</p>
+        </header>
+
+        <!-- 上传预览区 -->
+        <section class="upload-section">
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-placeholder" id="uploadPlaceholder">
+                    <div class="upload-icon">+</div>
+                    <p>点击上传图片 或 拖拽图片到此处</p>
+                    <span>支持 JPG / PNG / WEBP</span>
+                </div>
+                <div class="preview-container" id="previewContainer" style="display: none;">
+                    <img id="previewImage" alt="预览图" />
+                    <button class="remove-btn" id="removeBtn" title="移除图片">×</button>
+                </div>
+                <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" hidden>
+            </div>
+            <div class="style-row">
+                <label for="styleSelect">文案风格</label>
+                <select id="styleSelect" class="style-select">
+                    <option value="general">通用</option>
+                </select>
+            </div>
+            <div class="action-row">
+                <button class="btn btn-primary" id="generateBtn" disabled>
+                    <span class="btn-text">生成文案</span>
+                    <span class="btn-loading" style="display: none;">
+                        <span class="spinner"></span>
+                        生成中...
+                    </span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 提示词展示 -->
+        <section class="prompt-display">
+            <label>当前提示词</label>
+            <div class="prompt-text" id="promptText">
+                请根据图片内容，帮我写一段有意思的朋友圈文案，只需要生成正文，不需要注解。
+            </div>
+        </section>
+
+        <!-- 结果展示区 -->
+        <section class="result-section" id="resultSection" style="display: none;">
+            <div class="result-header">
+                <label>生成的文案</label>
+                <button class="btn btn-sm btn-copy" id="copyBtn" title="复制到剪贴板">
+                    <span id="copyText">复制</span>
+                </button>
+            </div>
+            <div class="result-card" id="resultCard">
+                <p id="resultText"></p>
+            </div>
+        </section>
+
+        <!-- 错误提示 -->
+        <div class="error-toast" id="errorToast" style="display: none;">
+            <span id="errorMessage"></span>
+        </div>
+
+        <!-- 状态栏 -->
+        <footer class="status-bar" id="statusBar">
+            <span id="statusText">服务就绪</span>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
